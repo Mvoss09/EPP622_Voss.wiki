@@ -52,7 +52,7 @@ This code uses the wildcard (*) and so it will grab all of the files ending in .
 
 # Step 2: Skewer
 
-I will want to create a new directory for this step. 
+I will want to create a new directory for this step. I want to back out of my fastqc directory first though, as I do not want these directories nested within each other. 
 
 ```
 cd ../ 
