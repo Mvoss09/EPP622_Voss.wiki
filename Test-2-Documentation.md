@@ -50,3 +50,14 @@ scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis
 ```
 This code uses the wildcard (*) and so it will grab all of the files ending in .html for me and place them in my specified destination on my home computer. This command placed 4 files in my desktop folder that I can now look at online. 
 
+# Step 2: Skewer
+
+I will want to create a new directory for this step. 
+
+```
+cd ../ 
+mkdir 2_skewer
+cd 2_skewer
+```
+
+
