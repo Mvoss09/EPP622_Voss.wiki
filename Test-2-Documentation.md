@@ -60,4 +60,4 @@ mkdir 2_skewer
 cd 2_skewer
 ```
 
-
+I need to symbolically link the data into this directory as well. 
