@@ -2,18 +2,51 @@
 
 To start I first have to go into the test2/analysis directory and make a new directory using my username. 
 
-``` cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis ```
+``` 
+cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis 
 
-``` mkdir mvoss2 ```
+mkdir mvoss2 
+```
 
 The data sets I will be working with on this exam are SRR6922141, SRR6922185, SRR6922187, SRR6922236. They can be found in /pickett_sphinx/teaching/EPP622_2024/test2/raw_data. To view them I would use: 
 
-``` cd /pickett_sphinx/teaching/EPP622_2024/test2/raw_data ``` 
+``` 
+cd /pickett_sphinx/teaching/EPP622_2024/test2/raw_data 
+```
 
-#Step 1: Fastqc 
+# Step 1: Fastqc 
 
 I want to make my fastqc directory within my mvoss2 directory so I can begin the first step of the exam. 
 
-``` mkdir 1_fastqc ```
+``` 
+mkdir 1_fastqc 
 
-``` cd 1_fastqc ```
+cd 1_fastqc 
+```
+Now, within this folder, I will create a symbolic link to the raw data. This helps conserve storage space. I will do this using for loops because I want the extra credit!! 
+
+```
+
+for file in ../../../raw_data/SRR*.fastq; do  ln -s "$file" .; done
+
+```
+This command will symbolically link these datasets into my 1_fastqc directory. Next, I want to run the fastqc, to do this I need to upload it first. 
+
+```
+spack load fastqc
+
+for file in SRR*.fastq; do fastqc "$file". ; done
+
+``` 
+This produces the .zip files and .html files for each dataset. I can't inspect these on Sphinx and so I will need to scp them to my personal computer. To do this I will open another terminal and put them on my own laptop. This means I do not want to log into Sphinx on my freshly opened terminal. 
+
+```
+pwd 
+
+cd Desktop/EPP622
+
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/1_fastqc/\*html .
+
+```
+This code uses the wildcard (*) and so it will grab all of the files ending in .html for me and place them in my specified destination on my home computer. This command placed 4 files in my desktop folder that I can now look at online. 
+
