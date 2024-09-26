@@ -68,12 +68,15 @@ for file in ../../../raw_data/SRR*.fastq; do  ln -s "$file" .; done
 Now that my files are linked I can do a for loop to trim the files with skewer. 
  
 ```
-for file in SRR*.fastq; do base_name=$(basename "$file" .fastq)  /sphinx_local/software/skewer/skewer \
-        -t 2 \
-        -l 95 \
-        -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
-        -Q 30 "$file" \
-        -o "${base_name}_trimmed"
+for f in *fastq
+do
+	BASE=$( basename $f | sed 's/.fastq//g')
+	echo $BASE
+
+	/sphinx_local/software/skewer/skewer \
+	-t 2 -l 95 -Q 30 \
+	-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
+	$f -o $BASE 
 done
 ```
 Now I want to run fastqc on the trimmed files. Once that is done I can scp this to my laptop where I can then check the files again, now that they have been trimmed. The code to do the for loop for the trimmed files is as follows: 
@@ -88,10 +91,51 @@ scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis
 
 # Step 3: Read Mapping 
 
-I need to back out of this directory and created my bwa directory.
+I need to back out of this directory and created my bwa directory. After talking to Beant I now realize we did not need to run for loops on all of the symbolic links and such for this exam. After this step I will stop using them unless I need to for the actual analysis. 
 
 ```
 cd ../
 mkkdir 3_bwa
 cd 3_bwa 
+```
+Now I want to make a new directory for the reference genome and symbolically link this. 
+
+```
+mkdir solenopsis_genome_index
+cd solenopsis_genome_index
+ln -s ../../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
+```
+Now my reference genome is linked and I can go back into my 3_bwa directory. I want to symbolically link the trimmed fastq files now. 
+
+```
+for file in ../2_skewer/SRR*trimmed.fastq; do ln -s "$file" .; done
+ln -s ../2_skewer/SRR*trimmed.fastq .
+```
+Note- top command was how I would have done this with a for loop and the bottom command is how I would have done this by just using the wildcard. I now need to load bwa and samtools.
+
+```
+spack load bwa
+spack load samtools@1.15.1
+```
+Now I want to run the for loop to do this.
+
+```
+for file in *.fastq
+do
+    basename=$(echo "$file" | sed 's/.fastq//')
+    echo $file
+    echo $basename
+
+    bwa mem -t 6 \
+    /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz \
+    ${basename}.fastq \
+    | samtools sort \
+    -@ 3 -m 4G \
+    -o ${basename}_sorted.bam
+done
+```
+The t for number of threads could be 3 like we did in class, but I used 6 like we did in the practice. Depending on what and who is on the computer we could even go up to 10 threads. Now that I have ran this I will use samtools flagstat to get some information on primary mappings and supplementary mappings. 
+
+```
+for file in *bam ; do samtools flagstat $file > $file.stats; done
 ```
