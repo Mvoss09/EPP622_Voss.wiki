@@ -76,3 +76,4 @@ for file in SRR*.fastq; do base_name=$(basename "$file" .fastq)  /sphinx_local/s
         -o "${base_name}_trimmed"
 done
 ```
+Now I want to run fastqc on the trimmed files. Once that is done I can scp this to my laptop where I can then check the files again, now that they have been trimmed. 
