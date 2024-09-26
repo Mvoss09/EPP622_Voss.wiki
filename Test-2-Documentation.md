@@ -60,4 +60,19 @@ mkdir 2_skewer
 cd 2_skewer
 ```
 
-I need to symbolically link the data into this directory as well. 
+I need to symbolically link the data into this directory as well. I will use the same for loop as before. 
+
+```
+for file in ../../../raw_data/SRR*.fastq; do  ln -s "$file" .; done
+```
+Now that my files are linked I can do a for loop to trim the files with skewer. 
+ 
+```
+for file in SRR*.fastq; do base_name=$(basename "$file" .fastq)  /sphinx_local/software/skewer/skewer \
+        -t 2 \
+        -l 95 \
+        -x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
+        -Q 30 "$file" \
+        -o "${base_name}_trimmed"
+done
+```
