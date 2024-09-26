@@ -139,3 +139,26 @@ The t for number of threads could be 3 like we did in class, but I used 6 like w
 ```
 for file in *bam ; do samtools flagstat $file > $file.stats; done
 ```
+Next I will add my read groups. I have started using scripts now to get my code right before I run it. 
+
+```nano rg.sh
+spack load openjdk@11.0.8_10
+spack load samtools@1.15.1
+
+for BAM in *_sorted.bam; do
+	SAMPLENAME=$(basename "$BAM" | sed 's/_sorted.bam$//')
+	/pickett_shared/software/gatk-4.2.6.1/gatk AddOrReplaceReadGroups \
+			--INPUT $BAM \
+			--OUTPUT ${SAMPLENAME}_sorted.RG.bam \
+			--RGSM $SAMPLENAME \
+			--RGLB $SAMPLENAME \
+			--RGPL ILLUMINA \
+			--RGPU $SAMPLENAME
+
+	samtools index ${SAMPLENAME}_sorted.RG.bam
+done
+```
+Control o to write out then control x to exit. 
+```
+bash rg.sh
+```
