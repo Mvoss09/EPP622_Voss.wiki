@@ -76,4 +76,22 @@ for file in SRR*.fastq; do base_name=$(basename "$file" .fastq)  /sphinx_local/s
         -o "${base_name}_trimmed"
 done
 ```
-Now I want to run fastqc on the trimmed files. Once that is done I can scp this to my laptop where I can then check the files again, now that they have been trimmed. 
+Now I want to run fastqc on the trimmed files. Once that is done I can scp this to my laptop where I can then check the files again, now that they have been trimmed. The code to do the for loop for the trimmed files is as follows: 
+```
+for file in *-trimmed.fastq; do fastqc "$file"; done
+```
+Now that I have created these files I want to go back to the terminal that is not logged into Sphinx so I can get these .html files on my computer.
+
+```
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/2_skewer/\*html .
+```
+
+# Step 3: Read Mapping 
+
+I need to back out of this directory and created my bwa directory.
+
+```
+cd ../
+mkkdir 3_bwa
+cd 3_bwa 
+```
