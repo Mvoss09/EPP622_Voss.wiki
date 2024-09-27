@@ -162,3 +162,44 @@ Control o to write out then control x to exit.
 ```
 bash rg.sh
 ```
+Great, now we can move onto gatk.
+
+# Step 4: GATK
+
+Start this step out by backing out of 3_bwa and creating a new directory for this step.
+
+```
+cd ../
+mkdir 4_gatk
+cd 4_gatk
+```
+
+In this directory we will want to symbolically link the RG BAM and the index. We also have some relevant files we want to link as well that will help us with this step.  
+
+```
+ln -s $(readlink -e ../3_bwa/*_sorted.RG.*) ./
+
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz . # The compressed reference file
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.gzi . # The bgzip index for the reference (you only need this file if the reference is bgzipped)
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai . # The genome index from samtools faidx
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict . # The sequence dictionary from CreateSequenceDictionary
+```
+The top command will link our RG BAM files and the bottom four commands are the other relevant files. Now I want to do variant calling using GATK's HaplotypeCaller. 
+
+```
+for file in *_sorted.RG.bam; do
+
+    basename=$(echo "$file" | sed 's/_sorted.RG.bam//') /pickett_shared/software/gatk-4.2.6.1/gatk \
+
+    --java-options "-Xmx4G" \ 
+    HaplotypeCaller \ 
+    -R solenopsis_invicta_genome.fa.gz \ 
+    -I "$file" \
+    -O "${basename}_NC_052664.1.vcf" \
+    -bamout "${basename}_sorted_NC_052664.1.RG.realigned.bam" \ 
+    -L NC_052664.1
+done
+```
+
+
+
