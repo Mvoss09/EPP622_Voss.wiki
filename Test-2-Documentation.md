@@ -200,6 +200,16 @@ for file in *_sorted.RG.bam; do
     -L NC_052664.1
 done
 ```
+I want to make sure I did this right so I will pick one of my files and look at the top of it to make sure it matches what we saw in class and on the lab. 
+
+```
+grep -v '^##' SRR6922141_1-trimmed_NC_052664.1.vcf | head -n 3
+```
+This is what my output looks like: 
+#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  SRR6922141_1-trimmed
+NC_052664.1     16784   .       C       G       166.14  .       AC=2;AF=1.00;AN=2;DP=4;ExcessHet=0.0000;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=24.00;QD=25.36;SOR=3.258      GT:AD:DP:GQ:PL  1/1:0,4:4:12:180,12,0
+NC_052664.1     16788   .       A       G       166.14  .       AC=2;AF=1.00;AN=2;DP=4;ExcessHet=0.0000;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=24.00;QD=28.73;SOR=3.258      GT:AD:DP:GQ:PL  1/1:0,4:4:12:180,12,0
+
 
 
 
