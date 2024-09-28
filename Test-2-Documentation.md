@@ -217,5 +217,29 @@ Spack load bcftools
 for file in *1.vcf; do bcftools stats $file > $file.stats; done
 ```
 
+# Step 5: Finishing up with IVG
+
+The last part for this exam is to look at a single SNP and a single indel with IVG, and document what we are seeing. I need to scp some files on to my personal computer. I will do this by opening a new terminal and not logging into sphinx. 
+
+```
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/solenopsis_invicta_genome.fa .
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/solenopsis_invicta_genome.fa.fai .
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/SRR*_sorted.RG* .
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/SRR*realigned* .
+```
+After doing this, I see I could have created a tarball. I could then use a simple command to figure out how to copy this to my computer. My code for that is below.
+
+```
+tar -hczf igv_files.tar.gz solenopsis_invicta_genome.* SRR*_sorted* SRR*.1.vcf
+readlink -e ./igv_files.tar.gz
+```
+The output of the bottom command was: /pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/igv_files.tar.gz
+I could then use this to scp all files easily to my laptop, which would look like this:
+
+```
+scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/igv_files.tar.gz .
+```
+Note: Again, this is all for my personal laptop. My path is: /home/mobaxterm/Desktop/EPP622
+
 
 
