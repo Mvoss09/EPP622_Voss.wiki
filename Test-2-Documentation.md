@@ -217,7 +217,7 @@ Spack load bcftools
 for file in *1.vcf; do bcftools stats $file > $file.stats; done
 ```
 
-# Step 5: Finishing up with IVG
+# Step 5: Finishing up with IGV
 
 The last part for this exam is to look at a single SNP and a single indel with IVG, and document what we are seeing. I need to scp some files on to my personal computer. I will do this by opening a new terminal and not logging into sphinx. 
 
@@ -240,6 +240,7 @@ I could then use this to scp all files easily to my laptop, which would look lik
 scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/igv_files.tar.gz .
 ```
 Note: Again, this is all for my personal laptop. My path is: /home/mobaxterm/Desktop/EPP622
+Once everything is copied onto my laptop, I can go to the IGV online app. For genome, I need to upload both my .fa and .fai file at the same time. I will then move over to the track tab and upload all 5 of the files that correspond to a dataset at a time. 
 
 
 
