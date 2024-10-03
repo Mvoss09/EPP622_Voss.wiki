@@ -242,7 +242,13 @@ scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis
 Note: Again, this is all for my personal laptop. My path is: /home/mobaxterm/Desktop/EPP622
 Once everything is copied onto my laptop, I can go to the IGV online app. For genome, I need to upload both my .fa and .fai file at the same time. I will then move over to the track tab and upload all 5 of the files that correspond to a dataset at a time. Both my SNP and indel that I am going to look at are from my dataset SRR6922141_1 so I will upload all 5 files that are related to that. Once I have done that, I will look through my vcf file to get the position number of my SNP and indel. I will type in a range on the web browser to bring me to that position, and then take a screenshot of my IGV output for my exam sheet. While I uploaded all five files, like the lab shows us to do, this also works just uploading the .bam and .bam.bai file as well, as seen in class while going over questions. 
 
+# Extra Credit Questions 
+
 I want to continue on with the second extra credit question so I will need to create gvcfs. 
+
+# Creating the GVCFs
+
+To generate the gvcfs I will do the following: 
 
 ```
 for file in *_sorted.RG.bam; do
@@ -297,6 +303,8 @@ bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
 less solenopsis_combined.vcf.stats.txt
 ```
 To get out of the less window I type q. I want to move on to the filtering step now, so I will back out of the directory I am in to create a new one. I will symbolically link the genome again and my combined files that I need. 
+
+#Filtering
 
 ```
 cd ../
