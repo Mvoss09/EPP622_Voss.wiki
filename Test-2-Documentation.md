@@ -1,6 +1,6 @@
 # Getting Started 
 
-To start I first have to go into the test2/analysis directory and make a new directory using my username. 
+To start I first have to go into the test2/analysis directory and make a new directory using my username. For this exam I will be using 4 samples that come from *Solenopsis invicta*, from these samples I will be figuring out how many SNPs and indels are in each sample when compared against the reference genome. I will do this through preforming fastqc, trimming those files, read mapping, adding read groups, and calling variants from each sample using GATK HaplotypeCaller.
 
 ``` 
 cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis 
@@ -23,7 +23,7 @@ mkdir 1_fastqc
 
 cd 1_fastqc 
 ```
-Now, within this folder, I will create a symbolic link to the raw data. This helps conserve storage space. I will do this using for loops because I want the extra credit!! 
+Now, within this folder, I will create a symbolic link to the raw data. This helps conserve storage space. I will do this using for loops because I want the extra credit!! (Just using the wildcards would have been okay).
 
 ```
 
@@ -48,7 +48,7 @@ cd Desktop/EPP622
 scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/1_fastqc/\*html .
 
 ```
-This code uses the wildcard (*) and so it will grab all of the files ending in .html for me and place them in my specified destination on my home computer. This command placed 4 files in my desktop folder that I can now look at online. 
+This code uses the wildcard (*) and so it will grab all of the files ending in .html for me and place them in my specified destination on my home computer. This command placed 4 files in my desktop folder that I can now look at online. These files can give me a lot of good information to start with. I can get the number of sequences from my data and the sequence quality. 
 
 # Step 2: Skewer
 
