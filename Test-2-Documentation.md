@@ -304,7 +304,7 @@ less solenopsis_combined.vcf.stats.txt
 ```
 To get out of the less window I type q. I want to move on to the filtering step now, so I will back out of the directory I am in to create a new one. I will symbolically link the genome again and my combined files that I need. 
 
-#Filtering
+# Filtering
 
 ```
 cd ../
