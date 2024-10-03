@@ -259,6 +259,79 @@ basename=$(echo "$file" | sed 's/_sorted.RG.bam//')
 done
 ```
 
+Now I want to make my folder number 5 to combine all the gvcf files I just made. I will also want to symbolically link our reference genome and required other supporting files, as well as all the gvcf files I just created. 
 
+```
+mkdir 5_gatk_combine
+cd 5_gatk_combine
+ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
+ln -s /pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/4_gatk/*.g.vcf .
+```
+I want gatk to know which samples to use when calling variants within the dataset so I need to make my sample list. 
 
+```
+ls *.g.vcf > sample.list
+
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	CombineGVCFs \
+	-R solenopsis_invicta_genome.fa.gz \
+	--variant sample.list \
+	-O solenopsis_combined.g.vcf
+```
+Now calculate the genotypes. 
+
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	GenotypeGVCFs \
+	-R solenopsis_invicta_genome.fa.gz  \
+	-V solenopsis_combined.g.vcf \
+	-O solenopsis_combined.vcf
+```
+I have not done any filtering yet but I still want to look at what I am working with. I will do so using this code: 
+
+```
+spack load bcftools
+
+bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
+
+less solenopsis_combined.vcf.stats.txt
+```
+To get out of the less window I type q. I want to move on to the filtering step now, so I will back out of the directory I am in to create a new one. I will symbolically link the genome again and my combined files that I need. 
+
+```
+cd ../
+mkdir 6_filter
+cd 6_filter
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_invicta_genome*) .
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) . 
+```
+To do the filtering I will use all the same parameters that we used in class. 
+
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	VariantFiltration \
+	-R solenopsis_invicta_genome.fa.gz  \
+	-V solenopsis_combined.vcf \
+	-O solenopsis_combined.GATKfilters.vcf \
+	--filter-name "QD_filter" --filter-expression "QD < 2.0" \
+	--filter-name "FS_filter" --filter-expression "FS > 60.0" \
+	--filter-name "MQ_filter" --filter-expression "MQ < 40.0" \
+	--filter-name "SOR_filter" --filter-expression "SOR > 4.0" \
+	--filter-name "MQRankSum" --filter-expression "MQRankSum < -12.5" \
+	--filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0"
+```
+Now I want to get the number of SNPs and indels after filtering.
+
+```
+spack load bcftools
+
+bcftools stats -f "PASS,." ../5_gatk_combine/solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
+
+bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf > solenopsis_combined.GATKfilters.vcf.stats.txt
+
+grep 'number of SNPs:' *stats.txt
+
+grep 'number of indels:' *stats.txt
+```
+By doing the before and after of these I can see how much of a difference there is. 
 
