@@ -163,7 +163,8 @@ for BAM in *_sorted.bam; do
 	samtools index ${SAMPLENAME}_sorted.RG.bam
 done
 ```
-Control o to write out then control x to exit. 
+Control o to write out then control x to exit. The ```--INPUT``` is the sorted BAM file, ```--OUTPUT``` is the name of the new RG file, ```--RGSM``` is the name of the sample the input belongs to, ```--RGLB``` is the name of the library this sample belongs to, ```--RGPL``` is the name of the platform that was used to create these reads, ```--RGPU``` is (intended to be) the platform unit that describes exactly which flowcell, lane, and sample multiplex barcode was used when the reads were created. For us the RGPU will just be our sample! 
+
 ```
 bash rg.sh
 ```
@@ -205,7 +206,7 @@ for file in *_sorted.RG.bam; do
     -L NC_052664.1
 done
 ```
-I want to make sure I did this right so I will pick one of my files and look at the top of it to make sure it matches what we saw in class and on the lab. 
+```R``` is the reference file used to create alignments, ```I``` is the input BAM I want to use when calling variants, and ```O``` is where I want the to write the output of the vcf. I want to make sure I did this right so I will pick one of my files and look at the top of it to make sure it matches what we saw in class and on the lab. 
 
 ```
 grep -v '^##' SRR6922141_1-trimmed_NC_052664.1.vcf | head -n 3
