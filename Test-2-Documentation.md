@@ -52,7 +52,7 @@ This code uses the wildcard (*) and so it will grab all of the files ending in .
 
 # Step 2: Skewer
 
-I will want to create a new directory for this step. I want to back out of my fastqc directory first though, as I do not want these directories nested within each other. 
+I will want to create a new directory for this step. I want to back out of my fastqc directory first though, as I do not want these directories nested within each other. Skewer is what I will be using to trim my fastqc files. Skewer is helpful to use because it can detect and remove adapter sequences, and can trim sequences based on phred quality scores. 
 
 ```
 cd ../ 
@@ -88,6 +88,7 @@ Now that I have created these files I want to go back to the terminal that is no
 ```
 scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/2_skewer/\*html .
 ```
+Now that I have these files on my computer I can open the files and compare them to the untrimmed files. 
 
 # Step 3: Read Mapping 
 
@@ -98,7 +99,7 @@ cd ../
 mkkdir 3_bwa
 cd 3_bwa 
 ```
-Now I want to make a new directory for the reference genome and symbolically link this. 
+Now I want to make a new directory for the reference genome of *Solenopsis invicta* and symbolically link this. Thankfully this was already indexed, and I did not have to do this step. If I had to do it, though, it would not be difficult. I would use bwa index <my_organism_reference_genome> as the code. 
 
 ```
 mkdir solenopsis_genome_index
@@ -139,11 +140,13 @@ The t for number of threads could be 3 like we did in class, but I used 6 like w
 ```
 for file in *bam ; do samtools flagstat $file > $file.stats; done
 ```
-Next I will add my read groups. I have started using scripts now to get my code right before I run it. 
+Next I will add my read groups. I have started using scripts now to get my code right before I run it. Adding read groups helps us with downstream analysis. This step gives more context to the read groups to help distinguish samples and detect errors. 
 
-```nano rg.sh
+```
 spack load openjdk@11.0.8_10
 spack load samtools@1.15.1
+
+nano rg.sh
 
 for BAM in *_sorted.bam; do
 	SAMPLENAME=$(basename "$BAM" | sed 's/_sorted.bam$//')
@@ -166,7 +169,7 @@ Great, now we can move onto gatk.
 
 # Step 4: GATK
 
-Start this step out by backing out of 3_bwa and creating a new directory for this step.
+Start this step out by backing out of 3_bwa and creating a new directory for this step. GATK is used for various bioinformation analyses. 
 
 ```
 cd ../
@@ -240,11 +243,11 @@ I could then use this to scp all files easily to my laptop, which would look lik
 scp mvoss2@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/mvoss2/copy_4_gatk/igv_files.tar.gz .
 ```
 Note: Again, this is all for my personal laptop. My path is: /home/mobaxterm/Desktop/EPP622
-Once everything is copied onto my laptop, I can go to the IGV online app. For genome, I need to upload both my .fa and .fai file at the same time. I will then move over to the track tab and upload all 5 of the files that correspond to a dataset at a time. Both my SNP and indel that I am going to look at are from my dataset SRR6922141_1 so I will upload all 5 files that are related to that. Once I have done that, I will look through my vcf file to get the position number of my SNP and indel. I will type in a range on the web browser to bring me to that position, and then take a screenshot of my IGV output for my exam sheet. While I uploaded all five files, like the lab shows us to do, this also works just uploading the .bam and .bam.bai file as well, as seen in class while going over questions. 
+Once everything is copied onto my laptop, I can go to the IGV online app. For genome, I need to upload both my .fa and .fai file at the same time. I will then move over to the track tab and upload all 5 of the files that correspond to a dataset at a time. Both my SNP and indel that I am going to look at are from my dataset SRR6922141_1 so I will upload all 5 files that are related to that. Once I have done that, I will look through my vcf file to get the position number of my SNP and indel. I will type in a range on the web browser to bring me to that position, and then take a screenshot of my IGV output for my exam sheet. While I uploaded all five files, like the lab shows us to do, this also works just uploading the .bam and .bam.bai file as well, as seen in class while going over questions. This is where we can visualize our results and see if what is in the terminal matches the IGV output. 
 
 # Extra Credit Questions 
 
-I want to continue on with the second extra credit question so I will need to create gvcfs. 
+I want to continue on with the second extra credit question so I will need to create gvcfs. The gvcfs are good to understand because it is more likely we would look at multiple samples rather than just one. Gvcfs will allow us to do that. 
 
 # Creating the GVCFs
 
@@ -265,7 +268,7 @@ basename=$(echo "$file" | sed 's/_sorted.RG.bam//')
 done
 ```
 
-Now I want to make my folder number 5 to combine all the gvcf files I just made. I will also want to symbolically link our reference genome and required other supporting files, as well as all the gvcf files I just created. 
+Now I want to make my folder number 5 to combine all the gvcf files I just made. I will also want to symbolically link our reference genome and required other supporting files, as well as all the gvcf files I just created. We want to combine all the gvcf because the individual files will not give us the information we want but once we combine all of them into a single file we can view them. 
 
 ```
 mkdir 5_gatk_combine
@@ -293,7 +296,7 @@ Now calculate the genotypes.
 	-V solenopsis_combined.g.vcf \
 	-O solenopsis_combined.vcf
 ```
-I have not done any filtering yet but I still want to look at what I am working with. I will do so using this code: 
+I have not done any filtering yet, but I still want to look at what I am working with. I will do so using this code: 
 
 ```
 spack load bcftools
