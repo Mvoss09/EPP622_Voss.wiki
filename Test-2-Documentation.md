@@ -8,7 +8,7 @@ cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis
 mkdir mvoss2 
 ```
 
-The data sets I will be working with on this exam are SRR6922141, SRR6922185, SRR6922187, SRR6922236. They can be found in /pickett_sphinx/teaching/EPP622_2024/test2/raw_data. To view them I would use: 
+The data sets I will be working with on this exam are SRR6922141, SRR6922185, SRR6922187, SRR6922236. They can be found in /pickett_sphinx/teaching/EPP622_2024/test2/raw_data. To get to them I would use: 
 
 ``` 
 cd /pickett_sphinx/teaching/EPP622_2024/test2/raw_data 
@@ -79,6 +79,8 @@ do
 	$f -o $BASE 
 done
 ```
+```t``` is for the number of threads we want to use, ```l``` is for minimum length of sequence we want to keep in our analyses, and ```Q``` is for  minimum mean quality score (Phred score) of the sequence (across the entire read length). We could change the Q value depending on the quality of the data.
+
 Now I want to run fastqc on the trimmed files. Once that is done I can scp this to my laptop where I can then check the files again, now that they have been trimmed. The code to do the for loop for the trimmed files is as follows: 
 ```
 for file in *-trimmed.fastq; do fastqc "$file"; done
@@ -135,7 +137,7 @@ do
     -o ${basename}_sorted.bam
 done
 ```
-The t for number of threads could be 3 like we did in class, but I used 6 like we did in the practice. Depending on what and who is on the computer we could even go up to 10 threads. Now that I have ran this I will use samtools flagstat to get some information on primary mappings and supplementary mappings. 
+The ```t``` for number of threads (bwa) could be 3 like we did in class, but I used 6 like we did in the practice. Depending on what and who is on the computer we could even go up to 10 threads. Now that I have ran this I will use samtools flagstat to get some information on primary mappings and supplementary mappings. ```samtools sort``` will convert and sort the output from a SAM file to a BAM file. ```@``` will be the number of threads (samtools) and ```m``` is memory per thread (samtools). 
 
 ```
 for file in *bam ; do samtools flagstat $file > $file.stats; done
