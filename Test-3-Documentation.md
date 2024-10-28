@@ -40,7 +40,7 @@ flye --nano-raw /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_aus
 
 sbatch fly.qsh
 ```
-
+This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. 
 
 
 
