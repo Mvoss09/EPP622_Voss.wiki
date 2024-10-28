@@ -40,7 +40,7 @@ flye --nano-raw /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_aus
 
 sbatch fly.qsh
 ```
-This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. 
+This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. This process took me 45 minutes to run. 
 
 
 
@@ -65,13 +65,17 @@ The text in my script is posted below
 #SBATCH -t 03:00:00
 #SBATCH --mem=192G
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=mvoss2@utk.edu
+#SBATCH --mail-user=mvoss2@vols.utk.edu
 
+conda load fastqc
 fastqc /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq
  -o /lustre/isaac/proj/UTK0318/test3/analysis/mvoss2/1_flye
-```
-This ran rather quickly, it only took about 2 minutes. 
 
+```
+
+References: 
+
+https://github.com/mikolmogorov/Flye
 https://www.citrusgenomedb.org/organism/5800#:~:text=Chromosome%20Number%202n%3D2x%3D18,Genome%20Size%20~311%20Mb
 
 
