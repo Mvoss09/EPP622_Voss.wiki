@@ -135,7 +135,7 @@ compleasm \
 
 sbatch compleasm.qsh
 ```
-I will check on this occasionally by using ```squeue --me```, and this took me about 
+I will check on this occasionally by using ```squeue --me```, and this took me about 10 minutes to run. Once this is done running, I can ```cd``` into the directory to see what was created. A ```summary.txt``` file was produced and I can ```cat``` this to see what is going on. In this summary file it starts off with ```S``` which are the single copy complete genes. These are genes that can be entirely aligned in the assembly, with only one copy present. My file has 11.82% ```S``` genes and that is 275 of my total. The next is ```D``` and that is duplicated complete genes, genes that can be completely aligned in the assembly, with more than one copy present. My data is 0.26% ```D``` and that is 6 of my total. ```F``` is fragmented genes subclass 1, genes which only a portion of the gene is present in the assembly, and the rest of the gene cannot be aligned. My data is 0.39% ```F``` which is 9 of my total. ```I``` is fragmented genes subclass 2, genes in which a section of the gene aligns to one position in the assembly, while the remaining part aligns to another position, and I have none of these. ```M``` is missing genes, meaning these are genes with no alignment present in the assembly and this is 87.53% of my data, or 2,036 of my total. My N is 2,326. 
 
 
 
@@ -143,10 +143,13 @@ I will check on this occasionally by using ```squeue --me```, and this took me a
 
 
 
-References: 
+### References
 
 https://github.com/mikolmogorov/Flye
 https://www.citrusgenomedb.org/organism/5800#:~:text=Chromosome%20Number%202n%3D2x%3D18,Genome%20Size%20~311%20Mb
+https://github.com/huangnengCSU/compleasm?tab=readme-ov-file
+
+Neng Huang, Heng Li, compleasm: a faster and more accurate reimplementation of BUSCO. Bioinformatics, 39, btad595, 2023. [doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595)
 
 
 
