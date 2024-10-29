@@ -1,6 +1,6 @@
 For exam 3 I am going to attempt to assemble some nanopore reads. To do this I will begin by doing a fastqc to check the data quality and then assembling with Flye. I will make a new directory within the test3 directory where I will keep all of my files and do my analyses. 
 
-###Doing a QC with fastqc 
+### Doing a QC with fastqc 
 
 I just want to do a quick quality check on my data because that is good practice, I will do this right in my 1_flye folder. 
 *Note* The 1_flye directory is created in the next step rather than this one, just to keep the process together. The symbolic link is also in that step as well. I could create a directory for fastqc, but I did this out of order as I got my flye script to work before my fastqc script to work. If I was to do this again I could do the below code to create a fastqc directory for my 1st folder, or I could have created a 0 directory.
@@ -44,7 +44,7 @@ This was quick and successfully ran in about 3 minutes. Now that I have this I w
 cd Desktop\EPP622\Exams
 scp mvoss2@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/test3/analysis/mvoss2/1_flye/*html .
 ```
-Now that the file is on my desktop I can open it and see that there is really poor per base sequence quality here, which is surprising. 
+Now that the file is on my desktop I can open it and see that there is really poor per base sequence quality here, which is surprising. The number of input reads was 253,650.
 
 ### Assembling with Flye
 
@@ -86,7 +86,21 @@ flye --nano-raw /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_aus
 
 sbatch fly.qsh
 ```
-This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. This process took me just over 2 hours to successfully run. 
+This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. This process took me just over 2 hours to successfully run. Flye produces 3 main output files. The first is ```assembly.fasta``` which will be the final assembly, this contains contigs and possibly scaffolds. There is ```assembly_graph.{gfa|gv}``` which is the final repeat graph, and ```assembly_info.txt``` which will tell me extra information about contigs, like length and such. I can't do much with the gfa files and so I will need to convert them to fasta files, gfatools will do this for me!
+
+```
+conda activate gfatools
+gfatools gfa2fa assembly_graph.gfa > assembly_graph.fasta
+```
+I can look at these files using ```cat``` or ```grep``` but I am not getting great statistics from them. Next I will use BBmap to try and answer some of my questions. This is also information coming from the ```assembly_graph```, which again is the final repeat graph, but Flye produced a ```assembly.fasta``` for me which is what I will be using to look at.
+
+```
+conda activate bbmap 
+stats.sh in=assembly.fasta > assembly.stats
+```
+Now I will check out the stats in my new file. I have 538 scaffold and contigs, meaning there are no gaps. My sequence total is only 35.454 MB which is much smaller than expected, meaning this accounts for less than half of the genome. My N/L50 is 34/229.619 KB and my N/L90 is 222/28.452 KB; so both are small compared to the overall size. My largest scaffold is 1.989 MB and only 81.51% of the genome is in 144 scaffolds that are bigger than 50KB.
+
+
 
 
 
