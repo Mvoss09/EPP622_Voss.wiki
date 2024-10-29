@@ -1,4 +1,50 @@
-For exam 3 I am going to attempt to assemble some nanopore reads. To do this I will begin by assembling with Flye. I will make a new directory within the test3 directory where I will keep all of my files and do my analyses. 
+For exam 3 I am going to attempt to assemble some nanopore reads. To do this I will begin by doing a fastqc to check the data quality and then assembling with Flye. I will make a new directory within the test3 directory where I will keep all of my files and do my analyses. 
+
+###Doing a QC with fastqc 
+
+I just want to do a quick quality check on my data because that is good practice, I will do this right in my 1_flye folder. 
+*Note* The 1_flye directory is created in the next step rather than this one, just to keep the process together. The symbolic link is also in that step as well. I could create a directory for fastqc, but I did this out of order as I got my flye script to work before my fastqc script to work. If I was to do this again I could do the below code to create a fastqc directory for my 1st folder, or I could have created a 0 directory.
+
+```
+#Potential code for a fastqc folder 
+
+mkdir 1_fastqc
+cd 1_fastqc
+
+#or I could use this if my 1_flye was already done
+
+mkdir 0_fastqc
+cd fastqc
+```
+
+The text from my fastqc script is posted below
+
+```
+#!/bin/bash
+#SBATCH -J fastqc
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mem=192G
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=mvoss2@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate fastqc
+infile=/lustre/isaac/proj/UTK0318/test3/analysis/mvoss2/1_flye/microcitrus_australasica_nanopore.4.fastq
+fastqc -t 3 $infile
+
+```
+This was quick and successfully ran in about 3 minutes. Now that I have this I want to open a new terminal and scp this onto my desktop. In my new terminal I will ```pwd``` to see where I am and then use the code below to make sure my file is copied where I want it to be.
+
+```
+cd Desktop\EPP622\Exams
+scp mvoss2@dtn1.isaac.utk.edu:/lustre/isaac/proj/UTK0318/test3/analysis/mvoss2/1_flye/*html .
+```
+Now that the file is on my desktop I can open it and see that there is really poor per base sequence quality here, which is surprising. 
 
 ### Assembling with Flye
 
@@ -40,38 +86,13 @@ flye --nano-raw /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_aus
 
 sbatch fly.qsh
 ```
-This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. This process took me 45 minutes to run. 
+This takes awhile to run, and so I will work on my other exam question while I am waiting. I can check on the status occasionally by using ```squeue --me``` or by using ```ls``` and as the process is running I will see the outputs begin to roll in. This process took me just over 2 hours to successfully run. 
 
 
 
 
 
-I want to do a quality check on my data just to see what is going on, and because this is good practice. I am working in Isaac and so I will be trying to do everything in scripts.
 
-``` 
-conda activate fastqc
-nano fastqc.qsh
-```
-The text in my script is posted below
-
-```
-#!/bin/bash
-#SBATCH -J fastqc
-#SBATCH --nodes=1
-#SBATCH --cpus-per-task=48
-#SBATCH -A ISAAC-UTK0318
-#SBATCH -p short
-#SBATCH -q short
-#SBATCH -t 03:00:00
-#SBATCH --mem=192G
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=mvoss2@vols.utk.edu
-
-conda load fastqc
-fastqc /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq
- -o /lustre/isaac/proj/UTK0318/test3/analysis/mvoss2/1_flye
-
-```
 
 References: 
 
