@@ -99,6 +99,9 @@ conda activate bbmap
 stats.sh in=assembly.fasta > assembly.stats
 ```
 Now I will check out the stats in my new file. I have 538 scaffold and contigs, meaning there are no gaps. My sequence total is only 35.454 MB which is much smaller than expected, meaning this accounts for less than half of the genome. My N/L50 is 34/229.619 KB and my N/L90 is 222/28.452 KB; so both are small compared to the overall size. My largest scaffold is 1.989 MB and only 81.51% of the genome is in 144 scaffolds that are bigger than 50KB.
+
+### Compleasm
+
 Now that I have looked at my stats, I want to move onto using compleasm. I will create this directory and then ```cd``` into it. Once I have done this, then I can symbolically link my ```fasta``` file. Once I do this, I will create a sbatch script, then I will run it. 
 
 ```
