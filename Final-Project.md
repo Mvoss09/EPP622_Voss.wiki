@@ -1,8 +1,8 @@
 For the final project I will be working with 16s amplicon data from *Chrysomya megacephala* specimens that were captured from the Anthropology Research Facility (ARF) and UT Gardens. 
 
-#Transfering FASTQ files and doing FASTQC
+### Transferring FASTQ files and doing FASTQC
 
-To start, I had to get the data from my advisor. There were a ton of files and I downloaded them to my local desktop. I had to transfer these files to Sphinx which is where I will be doing my final project. I opened a terminal for my local desktop and used the code below, I also opened one where I connected to Sphinx and created a directory for my final project, I am including a separate code block to show that. 
+To start, I had to get the data from my advisor. There were a ton of files, and I downloaded them to my local desktop. I had to transfer these files to Sphinx which is where I will be doing my final project. I opened a terminal for my local desktop and used the code below, I also opened one where I connected to Sphinx and created a directory for my final project, I am including a separate code block to show that. 
 ```
 mkdir final_project
 ```
