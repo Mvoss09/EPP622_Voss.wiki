@@ -16,3 +16,12 @@ mkdir 1_fastqc
 mv FASTQ* 1_fastqc
 cd 1_fastqc
 ```
+The files I copied over are zipped, and so I have to unzip them.
+```
+unzip FASTQ_Generation_2022-03-13_23_21_58Z-540062523-20241031T173747Z-001.zip
+unzip FASTQ_Generation_2022-03-13_23_21_58Z-540062523-20241031T173747Z-002.zip
+```
+Now that these are unzipped, I can remove the zip files to save space. 
+```
+rm *zip
+```
