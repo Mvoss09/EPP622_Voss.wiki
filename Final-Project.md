@@ -63,3 +63,64 @@ rm CM-39_S39_L001_R1_001_fastqc.*
 rm PCR*
 ```
 
+### Trimming 
+
+Now I want to trim using Skewer. 
+```
+mkdir 2_skewer
+cd 2_skewer
+mkdir trimmed_results 
+cd ../
+```
+Now I will create a script similar to the one I did for the fastqc. 
+
+```
+nano skewer.sh
+
+#!/bin/bash
+
+parent_dir="1_fastqc/FASTQ_Generation_2022-03-13_23_21_58Z-540062523"
+output_dir="2_skewer/trimmed_results"
+mkdir -p "$output_dir"
+
+for sample_folder in "$parent_dir"/*; do
+  if [ -d "$sample_folder" ]; then
+    for fastq_file_r1 in "$sample_folder"/*_R1_001.fastq.gz; do
+      if [ -f "$fastq_file_r1" ]; then
+        sample_name=$(basename "$fastq_file_r1" _R1_001.fastq.gz)
+        fastq_file_r2="$sample_folder/${sample_name}_R2_001.fastq.gz"
+
+        if [ -f "$fastq_file_r2" ]; then
+          echo "Running Skewer on: $fastq_file_r1 and $fastq_file_r2"
+
+          /sphinx_local/software/skewer/skewer -m pe -q 30 -t 4 -l 95 -o "$output_dir/$sample_name" "$fastq_file_r1" "$fastq$
+        else
+          echo "Error: Matching R2 file not found for $fastq_file_r1"
+        fi
+      else
+        echo "Error: No R1 files found in $sample_folder"
+      fi
+    done
+  fi
+done
+
+bash skewer.sh
+```
+Now that these files are trimmed I can run fastqc on them. I have 2 files for each sample again because this is paired end reads. 
+
+```
+spack load fastqc
+for file in *.fastq; do fastqc "$file"; done
+```
+Now that this is done, I will want to scp these to my laptop so I can look at them again. I will open a new terminal on my local desktop to do this, and use a similar command from the first step. 
+
+```
+cd Desktop/EPP622/Exams/Final_Project/Fastq_trim
+scp mvoss2@sphinx.ag.utk.edu:/home/mvoss2/final_project/2_skewer/trimmed_results/\*html .
+```
+Next, I will want to denoise and cluster the sequences into amplicon sequence variants (ASVs) or operational taxonomic units (OTUs). I will do this using QIIME2 with the DADA2 plug in. 
+
+
+### References
+https://github.com/jstjohn/SeqPrep
+
