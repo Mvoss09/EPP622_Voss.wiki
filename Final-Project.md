@@ -1,6 +1,10 @@
 For the final project I will be working with 16s amplicon data from *Chrysomya megacephala* specimens that were captured from the Anthropology Research Facility (ARF) and UT Gardens. 
 
-### Transferring FASTQ files and doing FASTQC
+### Data Storage Structure
+
+The files for this project are stored in a less than ideal way but it should only be tedious for the first step. I have all of the fastq.gz files in a folder called ```FASTQ_Generation_2022-03-13_23_21_58Z-540062523``` and within that folder there are 97 samples from 95 individuals, and 2 blanks. Each of those individual folders has two fastq.gz files within it. When I go to do my fastqc I will have to create a script that will work around this. 
+
+### Transferring FASTQ files, performing FASTQC, and quality trimming files 
 
 To start, I had to get the data from my advisor. There were a ton of files, and I downloaded them to my local desktop. I had to transfer these files to Sphinx which is where I will be doing my final project. I opened a terminal for my local desktop and used the code below, I also opened one where I connected to Sphinx and created a directory for my final project, I am including a separate code block to show that. 
 ```
@@ -25,3 +29,37 @@ Now that these are unzipped, I can remove the zip files to save space.
 ```
 rm *zip
 ```
+Now that I have done this, I can create a script that will go into each of these folders, and run fastqc on each ```fastq.gz``` file. In my script I will put the output at ```fastqc_results``` and so I will also have to make this directory. I will have a line for it in the script as well but using ```-p``` I will stop it from creating that directory if it is already there. 
+
+```
+mkdir fastqc_results
+
+nano fastqc.sh 
+
+#!/bin/bash
+spack load fastqc
+parent_dir="1_fastqc/FASTQ_Generation_2022-03-13_23_21_58Z-540062523"
+output_dir="1_fastqc/fastqc_results"
+for sample_folder in "$parent_dir"/*; do
+  if [ -d "$sample_folder" ]; then fastqc "$sample_folder"/*.fastq.gz -o "$output_dir"
+ fi
+done
+```
+I will control ```o``` to save this and then hit enter, control ```x``` to exit so I can run this script.
+
+```
+bash fastqc.sh
+```
+This took about 10 minutes to run through all of the files. When I go into the ```fastqc_results``` and run ```ls -lh | wc -l``` I can see that there are 383 files created. This makes sense as my 95 individuals had 2 reads each, and 2 files are produced from each read, plus my 2 blanks. Now I will need to transfer the ```.html``` files to my laptop, so I can view their quality and decide if I will be keeping all of the samples in my analysis. To do this I will open a new terminal for my local computer. 
+
+```
+cd Desktop/EPP622/Exams/Final_Project
+scp mvoss2@sphinx.ag.utk.edu:/home/mvoss2/final_project/1_fastqc/fastqc_results/\*html .
+```
+There is a lot of samples to look at, and so to keep track of everything I have an excel spreadsheet that will detail if I am keeping the sample within the analysis or not. For example, sample 39 only has one of the reads, and for this reason will not be included in the analysis. The PCR blanks will also not be included. I will remove these from my analysis, and then trim my data. 
+
+```
+rm CM-39_S39_L001_R1_001_fastqc.*
+rm PCR*
+```
+
