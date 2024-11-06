@@ -136,6 +136,7 @@ conda env create -n qiime2-amplicon-2024.10 --file https://data.qiime2.org/distr
 conda activate qiime2-amplicon-2024.10    #Checking to make sure it was installed properly
 qiime --help    #Checking to make sure it was installed properly
 ```
+Upon doing ```qiime --help``` I can see that cutadapt is an optional plugin for this tool, as is ```DADA2```! My samples have already been labeled with identifiers and so I do not have to do a demultiplexing step, but had they not been kept separate, I would need to do that. 
 
 ### References
 https://github.com/jstjohn/SeqPrep
