@@ -120,7 +120,26 @@ scp mvoss2@sphinx.ag.utk.edu:/home/mvoss2/final_project/2_skewer/trimmed_results
 ```
 Next, I will want to denoise and cluster the sequences into amplicon sequence variants (ASVs) or operational taxonomic units (OTUs). I will do this using QIIME2 with the DADA2 plug in. 
 
+### Denoise and Clustering 
+
+For this step, I plan on using ```QIIME2``` and to do this I will have to install ```miniconda``` within Sphinx. From there I can create a new environment to use this tool. To do this I will navigate back to my home directory and follow the same steps we did in class.
+
+```
+cd 
+wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+bash Miniforge3-Linux-x86_64.sh
+```
+Then I will hit enter, and type yes to agree to the conditions. Once this is done I will log out and then log back in. Now that I have logged back in, I will follow the instructions on the QIIME2 website for installation.
+
+```
+conda env create -n qiime2-amplicon-2024.10 --file https://data.qiime2.org/distro/amplicon/qiime2-amplicon-2024.10-py310-linux-conda.yml
+conda activate qiime2-amplicon-2024.10    #Checking to make sure it was installed properly
+qiime --help    #Checking to make sure it was installed properly
+```
 
 ### References
 https://github.com/jstjohn/SeqPrep
+https://docs.qiime2.org/2024.10/install/native/#miniconda
+https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/020-tutorial-upstream/040-denoising.html
+https://john-quensen.com/tutorials/processing-16s-sequences-with-qiime2-and-dada2/
 
