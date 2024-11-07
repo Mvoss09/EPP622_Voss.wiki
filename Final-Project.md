@@ -136,8 +136,50 @@ conda env create -n qiime2-amplicon-2024.10 --file https://data.qiime2.org/distr
 conda activate qiime2-amplicon-2024.10    #Checking to make sure it was installed properly
 qiime --help    #Checking to make sure it was installed properly
 ```
-Upon doing ```qiime --help``` I can see that cutadapt is an optional plugin for this tool, as is ```DADA2```! My samples have already been labeled with identifiers and so I do not have to do a demultiplexing step, but had they not been kept separate, I would need to do that. 
+Upon doing ```qiime --help``` I can see that cutadapt is an optional plugin for this tool, as is ```DADA2```! My samples have already been labeled with identifiers and so I do not have to do a demultiplexing step, but had they not been kept separate, I would need to do that. I need to make a new directory for this step, following the same layout as I have been doing. From what I can see in sources that talk about QIIME2, I will need to create a "manifest file" which is a text file that will map each of my ```fastq``` files to its sample ID. These files should be in ```.tsv``` format. I am going to try and use a script that will generate this for me. 
 
+```
+mkdir 3_QIIME
+cd 3_QIIME
+conda activate qiime2-amplicon-2024.10
+cd ../
+nano manifest.sh
+
+#!/bin/bash
+
+trimmed_dir="/home/mvoss2/final_project/2_skewer/trimmed_results"
+manifest_file="manifest-file.tsv"
+
+echo -e "sample-id\tabsolute-filepath\tdirection" > "$manifest_file"
+
+for fastq_file_pair1 in "$trimmed_dir"/*-trimmed-pair1.fastq; do
+    if [[ -f "$fastq_file_pair1" ]]; then
+        sample_name=$(basename "$fastq_file_pair1" "-trimmed-pair1.fastq")
+
+        fastq_file_pair2="$trimmed_dir/${sample_name}-trimmed-pair2.fastq"
+
+        if [[ -f "$fastq_file_pair2" ]]; then
+            echo -e "${sample_name}\t${fastq_file_pair1}\tforward" >> "$manifest_file"
+            echo -e "${sample_name}\t${fastq_file_pair2}\treverse" >> "$manifest_file"
+        else
+            echo "Warning: Pair2 file for ${sample_name} not found. Skipping this sample."
+        fi
+    fi
+done
+
+echo "Updated manifest file created: $manifest_file"
+
+bash manifest.sh
+```
+This will create the manifest file for me so that QIIME2 can understand my data. Then I can move this file into my ```3_QIIME``` directory and run the following code to import the ```.tsv``` file.
+
+```
+qiime tools import /
+  --type 'SampleData[PairedEndSequencesWithQuality]' /
+  --input-path manifest-file.tsv /
+  --output-path paired-end-demux.qza  /
+  --input-format PairedEndFastqManifestPhred33
+```
 ### References
 https://github.com/jstjohn/SeqPrep
 https://docs.qiime2.org/2024.10/install/native/#miniconda
