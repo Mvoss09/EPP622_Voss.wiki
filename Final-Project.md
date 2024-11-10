@@ -145,22 +145,24 @@ conda activate qiime2-amplicon-2024.10
 cd ../
 nano manifest.sh
 
+
 #!/bin/bash
 
-trimmed_dir="/home/mvoss2/final_project/2_skewer/trimmed_results"
+trimmed_dir="/pickett/home/mvoss2/final_project/2_skewer/trimmed_results"
 manifest_file="manifest-file.tsv"
 
-echo -e "sample-id\tabsolute-filepath\tdirection" > "$manifest_file"
+echo -e "sample-id\tforward-absolute-filepath\treverse-absolute-filepath" > "$manifest_file"
 
 for fastq_file_pair1 in "$trimmed_dir"/*-trimmed-pair1.fastq; do
     if [[ -f "$fastq_file_pair1" ]]; then
         sample_name=$(basename "$fastq_file_pair1" "-trimmed-pair1.fastq")
 
+        unique_sample_id="${sample_name}_R1"
+
         fastq_file_pair2="$trimmed_dir/${sample_name}-trimmed-pair2.fastq"
 
         if [[ -f "$fastq_file_pair2" ]]; then
-            echo -e "${sample_name}\t${fastq_file_pair1}\tforward" >> "$manifest_file"
-            echo -e "${sample_name}\t${fastq_file_pair2}\treverse" >> "$manifest_file"
+            echo -e "${unique_sample_id}\t${fastq_file_pair1}\t${fastq_file_pair2}" >> "$manifest_file"
         else
             echo "Warning: Pair2 file for ${sample_name} not found. Skipping this sample."
         fi
@@ -174,12 +176,14 @@ bash manifest.sh
 This will create the manifest file for me so that QIIME2 can understand my data. Then I can move this file into my ```3_QIIME``` directory and run the following code to import the ```.tsv``` file.
 
 ```
-qiime tools import /
-  --type 'SampleData[PairedEndSequencesWithQuality]' /
-  --input-path manifest-file.tsv /
-  --output-path paired-end-demux.qza  /
-  --input-format PairedEndFastqManifestPhred33
+qiime tools import --type 'SampleData[PairedEndSequencesWithQuality]' --input-path manifest-file.tsv --output-path paired-end-demux.qza --input-format PairedEndFastqManifestPhred33V2
 ```
+I ran this command in a ```screen``` because it was taking a lot time. To do this I used this code: 
+
+```
+screen -S qiime
+```
+Then I ran the command, hit control ```a``` control ```d``` and let it run, to resume your screen you can use ``` screen -r qiime```. I checked on my command about a day and a half later and it had completely run and I had my output file of ```paired-end-demux.qza```. Now that this step is done, I will want to denoise and cluster using ```DADA2```. 
 ### References
 https://github.com/jstjohn/SeqPrep
 https://docs.qiime2.org/2024.10/install/native/#miniconda
