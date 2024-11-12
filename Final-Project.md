@@ -50,7 +50,7 @@ I will control ```o``` to save this and then hit enter, control ```x``` to exit 
 ```
 bash fastqc.sh
 ```
-This took about 10 minutes to run through all of the files. When I go into the ```fastqc_results``` and run ```ls -lh | wc -l``` I can see that there are 383 files created. This makes sense as my 95 individuals had 2 reads each, and 2 files are produced from each read, plus my 2 blanks. Now I will need to transfer the ```.html``` files to my laptop, so I can view their quality and decide if I will be keeping all of the samples in my analysis. To do this I will open a new terminal for my local computer. 
+This took about 10 minutes to run through all of the files. When I go into the ```fastqc_results``` and run ```ls -lh | wc -l``` I can see that there are 383 files created. This makes sense as my 95 individuals had 2 reads each, and 2 files are produced from each read, plus my 2 blanks. Now I will need to transfer the ```.html``` files to my laptop, so I can view their quality and decide if I will be keeping all of the samples in my analysis. To do this I will open a new terminal for my local computer. The ```fi``` part is what closes my ```if``` statement.
 
 ```
 cd Desktop/EPP622/Exams/Final_Project
@@ -183,20 +183,7 @@ I ran this command in a ```screen``` because it was taking a lot time. To do thi
 ```
 screen -S qiime
 ```
-Then I ran the command, hit control ```a``` control ```d``` and let it run, to resume your screen you can use ``` screen -r qiime```. I checked on my command about a day and a half later and it had completely run and I had my output file of ```paired-end-demux.qza```. Now that this step is done, I will want to denoise and cluster using ```DADA2```. To do this I used the code below.
-
-```
-qiime dada2 denoise-paired \
-  --i-demultiplexed-seqs paired-end-demux.qza \
-  --p-trim-left-f 0 \
-  --p-trim-left-r 0 \
-  --p-trunc-len-f 250 \
-  --p-trunc-len-r 250 \
-  --o-table table.qza \
-  --o-representative-sequences rep-seqs.qza \
-  --o-denoising-stats denoising-stats.qza
-```
-This command was taking a long time to run, and so I set up a screen for this to work. 
+Then I ran the command, hit control ```a``` control ```d``` and let it run, to resume your screen you can use ``` screen -r qiime```. I checked on my command about a day and a half later and it had completely run and I had my output file of ```paired-end-demux.qza```. Now that this step is done, I will want to denoise and cluster using ```DADA2```. To do this I used the code below. This command was taking a long time to run, and so I set up a screen for this to work. 
 
 ```
 screen -S noise 
@@ -205,13 +192,17 @@ qiime dada2 denoise-paired \
   --i-demultiplexed-seqs paired-end-demux.qza \    #input file 
   --p-trim-left-f 0 \   #Do not trim off any of the bases from the beginning of a forward read
   --p-trim-left-r 0 \   #Do not trim off any of the bases from the beginning of a reverse read 
-  --p-trunc-len-f 250 \ #Truncating at 250 bp
-  --p-trunc-len-r 250 \ #Truncating at 250 bp
+  --p-trunc-len-f 230 \ #Truncating at 230 bp
+  --p-trunc-len-r 230 \ #Truncating at 230 bp
   --o-table table.qza \ #This table will include ASVs and frequencies across samples
   --o-representative-sequences rep-seqs.qza \ #Representative sequences of each ASV, this will help with taxonomic assignment in later steps 
   --o-denoising-stats denoising-stats.qza #Stats on each step and what reads were retained; helpful for evaluating quality 
 ```
-Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs that are needed for 
+Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs. I want to look at the stats table I created.
+
+```
+qiime metadata tabulate   --m-input-file denoising-stats.qza   --o-visualization dada2-stats-summ.qzv
+```
 ### References
 https://github.com/jstjohn/SeqPrep
 https://docs.qiime2.org/2024.10/install/native/#miniconda
