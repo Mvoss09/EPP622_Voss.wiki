@@ -120,7 +120,7 @@ scp mvoss2@sphinx.ag.utk.edu:/home/mvoss2/final_project/2_skewer/trimmed_results
 ```
 Next, I will want to denoise and cluster the sequences into amplicon sequence variants (ASVs) or operational taxonomic units (OTUs). I will do this using QIIME2 with the DADA2 plug in. 
 
-### Denoise and Clustering 
+### Denoise and Clustering using QIIME2
 
 For this step, I plan on using ```QIIME2``` and to do this I will have to install ```miniconda``` within Sphinx. From there I can create a new environment to use this tool. To do this I will navigate back to my home directory and follow the same steps we did in class.
 
@@ -136,7 +136,7 @@ conda env create -n qiime2-amplicon-2024.10 --file https://data.qiime2.org/distr
 conda activate qiime2-amplicon-2024.10    #Checking to make sure it was installed properly
 qiime --help    #Checking to make sure it was installed properly
 ```
-Upon doing ```qiime --help``` I can see that cutadapt is an optional plugin for this tool, as is ```DADA2```! My samples have already been labeled with identifiers and so I do not have to do a demultiplexing step, but had they not been kept separate, I would need to do that. I need to make a new directory for this step, following the same layout as I have been doing. From what I can see in sources that talk about QIIME2, I will need to create a "manifest file" which is a text file that will map each of my ```fastq``` files to its sample ID. These files should be in ```.tsv``` format. I am going to try and use a script that will generate this for me. 
+Upon doing ```qiime --help``` I can see that cutadapt is an optional plugin for this tool, as is ```DADA2```! My samples have already been labeled with identifiers and so I do not have to do a demultiplexing step, but had they not been kept separate, I would need to do that. I need to make a new directory for this step, following the same layout as I have been doing. From what I can see in sources that talk about QIIME2, I will need to create a "manifest file" which is a text file that will map each of my ```fastq``` files to its sample ID. These files should be in ```.tsv``` format. I am going to try and use a script that will generate this for me. This will allow me to properly import my data in a way that QIIME2 can read it. 
 
 ```
 mkdir 3_QIIME
@@ -183,7 +183,20 @@ I ran this command in a ```screen``` because it was taking a lot time. To do thi
 ```
 screen -S qiime
 ```
-Then I ran the command, hit control ```a``` control ```d``` and let it run, to resume your screen you can use ``` screen -r qiime```. I checked on my command about a day and a half later and it had completely run and I had my output file of ```paired-end-demux.qza```. Now that this step is done, I will want to denoise and cluster using ```DADA2```. 
+Then I ran the command, hit control ```a``` control ```d``` and let it run, to resume your screen you can use ``` screen -r qiime```. I checked on my command about a day and a half later and it had completely run and I had my output file of ```paired-end-demux.qza```. Now that this step is done, I will want to denoise and cluster using ```DADA2```. To do this I used the code below.
+
+```
+qiime dada2 denoise-paired \
+  --i-demultiplexed-seqs paired-end-demux.qza \
+  --p-trim-left-f 0 \
+  --p-trim-left-r 0 \
+  --p-trunc-len-f 250 \
+  --p-trunc-len-r 250 \
+  --o-table table.qza \
+  --o-representative-sequences rep-seqs.qza \
+  --o-denoising-stats denoising-stats.qza
+```
+
 ### References
 https://github.com/jstjohn/SeqPrep
 https://docs.qiime2.org/2024.10/install/native/#miniconda
