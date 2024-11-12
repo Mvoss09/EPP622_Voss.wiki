@@ -202,16 +202,16 @@ This command was taking a long time to run, and so I set up a screen for this to
 screen -S noise 
 conda activate qiime2-amplicon-2024.10
 qiime dada2 denoise-paired \
-  --i-demultiplexed-seqs paired-end-demux.qza \
-  --p-trim-left-f 0 \
-  --p-trim-left-r 0 \
-  --p-trunc-len-f 250 \
-  --p-trunc-len-r 250 \
-  --o-table table.qza \
-  --o-representative-sequences rep-seqs.qza \
-  --o-denoising-stats denoising-stats.qza
+  --i-demultiplexed-seqs paired-end-demux.qza \    #input file 
+  --p-trim-left-f 0 \   #Do not trim off any of the bases from the beginning of a forward read
+  --p-trim-left-r 0 \   #Do not trim off any of the bases from the beginning of a reverse read 
+  --p-trunc-len-f 250 \ #Truncating at 250 bp
+  --p-trunc-len-r 250 \ #Truncating at 250 bp
+  --o-table table.qza \ #This table will include ASVs and frequencies across samples
+  --o-representative-sequences rep-seqs.qza \ #Representative sequences of each ASV, this will help with taxonomic assignment in later steps 
+  --o-denoising-stats denoising-stats.qza #Stats on each step and what reads were retained; helpful for evaluating quality 
 ```
-Then after I ran this code I used control ```a``` control ```d``` to exit the screen. I let this run
+Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs that are needed for 
 ### References
 https://github.com/jstjohn/SeqPrep
 https://docs.qiime2.org/2024.10/install/native/#miniconda
