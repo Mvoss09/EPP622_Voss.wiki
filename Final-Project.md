@@ -84,24 +84,24 @@ output_dir="2_skewer/trimmed_results"
 mkdir -p "$output_dir"
 
 for sample_folder in "$parent_dir"/*; do
-  if [ -d "$sample_folder" ]; then
-    for fastq_file_r1 in "$sample_folder"/*_R1_001.fastq.gz; do
-      if [ -f "$fastq_file_r1" ]; then
-        sample_name=$(basename "$fastq_file_r1" _R1_001.fastq.gz)
-        fastq_file_r2="$sample_folder/${sample_name}_R2_001.fastq.gz"
+if [ -d "$sample_folder" ]; then
+for fastq_file_r1 in "$sample_folder"/*_R1_001.fastq.gz; do
+if [ -f "$fastq_file_r1" ]; then
+sample_name=$(basename "$fastq_file_r1" _R1_001.fastq.gz)
+fastq_file_r2="$sample_folder/${sample_name}_R2_001.fastq.gz"
 
-        if [ -f "$fastq_file_r2" ]; then
-          echo "Running Skewer on: $fastq_file_r1 and $fastq_file_r2"
+if [ -f "$fastq_file_r2" ]; then
+echo "Running Skewer on: $fastq_file_r1 and $fastq_file_r2"
 
-          /sphinx_local/software/skewer/skewer -m pe -q 30 -t 4 -l 95 -o "$output_dir/$sample_name" "$fastq_file_r1" "$fastq$
-        else
-          echo "Error: Matching R2 file not found for $fastq_file_r1"
-        fi
-      else
-        echo "Error: No R1 files found in $sample_folder"
-      fi
-    done
-  fi
+/sphinx_local/software/skewer/skewer -m pe -q 30 -t 4 -l 95 -o "$output_dir/$sample_name" "$fastq_file_r1" "$fastq$
+else
+echo "Error: Matching R2 file not found for $fastq_file_r1"
+fi
+else
+echo "Error: No R1 files found in $sample_folder"
+fi
+done
+fi
 done
 
 bash skewer.sh
@@ -154,19 +154,19 @@ manifest_file="manifest-file.tsv"
 echo -e "sample-id\tforward-absolute-filepath\treverse-absolute-filepath" > "$manifest_file"
 
 for fastq_file_pair1 in "$trimmed_dir"/*-trimmed-pair1.fastq; do
-    if [[ -f "$fastq_file_pair1" ]]; then
-        sample_name=$(basename "$fastq_file_pair1" "-trimmed-pair1.fastq")
+if [[ -f "$fastq_file_pair1" ]]; then
+sample_name=$(basename "$fastq_file_pair1" "-trimmed-pair1.fastq")
 
-        unique_sample_id="${sample_name}_R1"
+unique_sample_id="${sample_name}_R1"
 
-        fastq_file_pair2="$trimmed_dir/${sample_name}-trimmed-pair2.fastq"
+fastq_file_pair2="$trimmed_dir/${sample_name}-trimmed-pair2.fastq"
 
-        if [[ -f "$fastq_file_pair2" ]]; then
-            echo -e "${unique_sample_id}\t${fastq_file_pair1}\t${fastq_file_pair2}" >> "$manifest_file"
-        else
-            echo "Warning: Pair2 file for ${sample_name} not found. Skipping this sample."
-        fi
-    fi
+if [[ -f "$fastq_file_pair2" ]]; then
+echo -e "${unique_sample_id}\t${fastq_file_pair1}\t${fastq_file_pair2}" >> "$manifest_file"
+else
+echo "Warning: Pair2 file for ${sample_name} not found. Skipping this sample."
+fi
+fi
 done
 
 echo "Updated manifest file created: $manifest_file"
