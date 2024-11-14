@@ -210,6 +210,5 @@ https://github.com/jstjohn/SeqPrep
 https://docs.qiime2.org/2024.10/install/native/#miniconda
 https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/020-tutorial-upstream/040-denoising.html
 https://john-quensen.com/tutorials/processing-16s-sequences-with-qiime2-and-dada2/
-https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/020-tutorial-upstream/040-denoising.html
 
 
