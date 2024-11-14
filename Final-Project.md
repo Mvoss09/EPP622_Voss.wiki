@@ -194,11 +194,11 @@ qiime dada2 denoise-paired \
   --p-trim-left-r 0 \   #Do not trim off any of the bases from the beginning of a reverse read 
   --p-trunc-len-f 230 \ #Truncating at 230 bp
   --p-trunc-len-r 230 \ #Truncating at 230 bp
-  --o-table table.qza \ #This table will include ASVs and frequencies across samples
-  --o-representative-sequences rep-seqs.qza \ #Representative sequences of each ASV, this will help with taxonomic assignment in later steps 
-  --o-denoising-stats denoising-stats.qza #Stats on each step and what reads were retained; helpful for evaluating quality 
+  --o-table table2.qza \ #This table will include ASVs and frequencies across samples
+  --o-representative-sequences rep-seqs2.qza \ #Representative sequences of each ASV, this will help with taxonomic assignment 
+  --o-denoising-stats denoising-stats2.qza #Stats on each step and what reads were retained; helpful for evaluating quality 
 ```
-Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs. I want to look at the stats table I created.
+Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs. There are a lot of other flags I could use within this command, but because this is my first time using ```qiime2``` I want to keep it a bit easier. All of the potential flags can be found at the qiime2 documentation page provided in my references. 
 
 ```
 qiime metadata tabulate   --m-input-file denoising-stats.qza   --o-visualization dada2-stats-summ.qzv
