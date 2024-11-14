@@ -198,10 +198,12 @@ qiime dada2 denoise-paired \
   --o-representative-sequences rep-seqs2.qza \ #Representative sequences of each ASV, this will help with taxonomic assignment 
   --o-denoising-stats denoising-stats2.qza #Stats on each step and what reads were retained; helpful for evaluating quality 
 ```
-Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs. There are a lot of other flags I could use within this command, but because this is my first time using ```qiime2``` I want to keep it a bit easier. All of the potential flags can be found at the qiime2 documentation page provided in my references. 
+Then after I ran this code, I used control ```a``` control ```d``` to exit the screen. I let this run for about 6 hours. This step generates the ASVs. There are a lot of other flags I could use within this command, but because this is my first time using ```qiime2``` I want to keep it a bit easier. All of the potential flags can be found at the qiime2 documentation page provided in my references. I am going to run the code below in a screen so I can generate and review the statistics file I just created. The other two files will be important for the next step of my analysis. 
 
 ```
-qiime metadata tabulate   --m-input-file denoising-stats.qza   --o-visualization dada2-stats-summ.qzv
+qiime metadata tabulate \
+  --m-input-file dada2-stats.qza \
+  --o-visualization dada2-stats-summ.qzv
 ```
 ### References
 https://github.com/jstjohn/SeqPrep
